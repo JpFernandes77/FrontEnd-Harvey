@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvey - Assistente Jurídico Inteligente</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Fundo com a Nova Imagem do Escritório */
+        body { 
+            background-image: url('FundoAdvocacia.png'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            color: #fff; 
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Camada de sobreposição para o fundo não atrapalhar a visão */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Escurece a imagem de fundo para dar destaque ao chat */
+            z-index: 0;
+        }
+
+        #chat-container { 
+            width: 450px; 
+            height: 650px; 
+            background: rgba(44, 62, 80, 0.95); /* Leve transparência no container */
+            border-radius: 20px; 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9); 
+            display: flex;
+            flex-direction: column; 
+            overflow: hidden; 
+            border: 2px solid #d4af37;
+            position: relative;
+            z-index: 1; /* Garante que o chat fique acima da camada escura */
+        }
+
+        /* Header */
+        #chat-header { 
+            background: #1c2833; 
+            color: #d4af37; 
+            padding: 15px 20px;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            border-bottom: 3px solid #d4af37; 
+        }
+        
+        .brand { display: flex; align-items: center; gap: 15px; }
+        
+        /* Mascote Coruja */
+        .logo-img { 
+            width: 55px; 
+            height: 55px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 2px solid #d4af37; 
+            background: #000; 
+        }
+        
+        .brand-info { display: flex; flex-direction: column; }
+        .brand-name { font-weight: bold; font-size: 18px; letter-spacing: 1px; }
+        .brand-status { font-size: 10px; color: #27ae60; text-transform: uppercase; font-weight: bold; }
+
+        #clock { font-family: 'Courier New', Courier, monospace; font-size: 14px; color: #d4af37; }
+
+        /* Janela de Chat */ 
+        #chat-window { 
+            flex: 1; 
+            padding: 20px; 
+            overflow-y: auto; 
+            background: rgba(244, 244, 244, 0.9); /* Fundo das mensagens levemente transparente */
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        }
+        
+        .msg { padding: 12px 16px; border-radius: 18px; font-size: 14px; max-width: 85%; word-wrap: break-word; line-height: 1.5; position: relative; }
+        
+        .user { background: #2c3e50; color: white; align-self: flex-end; border-bottom-right-radius: 2px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+        
+        .bot { background: white; color: #2c3e50; align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid #d1d1d1; box-shadow: -2px 2px 5px rgba(0,0,0,0.05); }
+
+        .bot-name { font-size: 10px; font-weight: bold; color: #d4af37; margin-bottom: 4px; display: block; }
+
+        /* Efeito de carregamento */
+        .loading { display: flex; gap: 4px; align-items: center; padding: 5px 0; }
+        .loading span { width: 8px; height: 8px; border-radius: 50%; background: #d4af37; animation: pulse 1.4s infinite; }
+        .loading span:nth-child(2) { animation-delay: 0.2s; }
+        .loading span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* Controles de Input */
+        #input-area { display: flex; padding: 20px; background: #1c2833; border-top: 1px solid #d4af37; gap: 10px; }
+        
+        #user-input { flex: 1; padding: 12px 20px; border: 1px solid #d4af37; border-radius: 25px; outline: none; background: #2c3e50; color: white; font-size: 14px; }
+        
+        #user-input::placeholder { color: #bdc3c7; }
+
+        #send-btn { background: #d4af37; color: #1c2833; border: none; padding: 0 20px; border-radius: 25px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        
+        #send-btn:hover { background: #f1c40f; transform: scale(1.05); }
+        #send-btn:disabled { background: #95a5a6; cursor: not-allowed; transform: scale(1); }
+
+        /* Scrollbar customizada */
+        #chat-window::-webkit-scrollbar { width: 6px; }
+        #chat-window::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="chat-header">
+        <div class="brand">
+            <!-- Mascote Coruja -->
+            <img src="MascoteHarvey.jpeg" alt="Harvey Mascot" class="logo-img">
+            <div class="brand-info">
+                <span class="brand-name">Harvey</span>
+                <span class="brand-status">● Consultor Jurídico Ativo</span>
+            </div>
+        </div>
+        <div id="clock">00:00</div>
+    </div>
+
+    <div id="chat-window">
+        <div class="msg bot">
+            <span class="bot-name">Harvey</span>
+            Saudações. Sou o <b>Harvey</b>, seu Assistente Jurídico Inteligente. Como posso orientar sua empresa hoje com as diretrizes de Compliance e Direito Empresarial?
+        </div>
+    </div>
+
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Digite sua dúvida jurídica..." autocomplete="off">
+        <button id="send-btn">Consultar</button>
+    </div>
+</div>
+
+<script>
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    const windowChat = document.getElementById('chat-window');
+    const inputField = document.getElementById('user-input');
+    const button = document.getElementById('send-btn');
+
+    function appendMsg(text, type) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `msg ${type}`;
+        
+        if (type === 'bot') {
+            msgDiv.innerHTML = `<span class="bot-name">Harvey</span>${text}`;
+        } else {
+            msgDiv.innerText = text;
+        }
+        
+        windowChat.appendChild(msgDiv);
+        windowChat.scrollTop = windowChat.scrollHeight;
+    }
+
+    function sendMessage() {
+        const text = inputField.value.trim();
+        if (text === "") return;
+
+        button.disabled = true;
+        appendMsg(text, 'user');
+        inputField.value = "";
+
+        const loading = document.createElement('div');
+        loading.className = 'msg bot';
+        loading.innerHTML = '<span class="bot-name">Harvey</span><div class="loading"><span></span><span></span><span></span></div>';
+        windowChat.appendChild(loading);
+        windowChat.scrollTop = windowChat.scrollHeight;
+
+        fetch('http://localhost:5000/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: text })
+        })
+        .then(response => response.json())
+        .then(data => {
+            windowChat.removeChild(loading);
+            if (data.response) {
+                appendMsg(data.response, 'bot');
+            } else if (data.error) {
+                appendMsg(`Erro: ${data.error}`, 'bot');
+            }
+            button.disabled = false;
+        })
+        .catch(error => {
+            console.error('Erro na requisição:', error);
+            windowChat.removeChild(loading);
+            appendMsg('Desculpe, não consegui conectar ao servidor. Verifique se o Python está rodando no terminal.', 'bot');
+            button.disabled = false;
+        });
+    }
+
+    button.addEventListener('click', sendMessage);
+    inputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !button.disabled) sendMessage();
+    });
+</script>
+</body>
+</html>

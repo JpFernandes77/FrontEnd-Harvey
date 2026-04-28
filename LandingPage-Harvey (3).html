@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvey - Consultoria Jurídica Inteligente</title>
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+ 
+        body { 
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 50%, #0f1419 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+        }
+ 
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+ 
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 100vh;
+            gap: 60px;
+            padding: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+ 
+        .content-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+ 
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+ 
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+ 
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-transform: uppercase;
+        }
+ 
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: #27ae60;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+ 
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+ 
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+ 
+        .highlight {
+            color: #d4af37;
+            font-weight: 800;
+        }
+ 
+        .subtitle {
+            font-size: 18px;
+            color: #bdc3c7;
+            line-height: 1.6;
+            max-width: 500px;
+            font-weight: 300;
+        }
+ 
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 30px 0;
+        }
+ 
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: #ecf0f1;
+        }
+ 
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #d4af37, #f1c40f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f1419;
+            font-weight: bold;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+ 
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+ 
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+ 
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #f1c40f);
+            color: #0f1419;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+ 
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+ 
+        .btn-secondary {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+ 
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+ 
+        .btn-register {
+            background: transparent;
+            color: #27ae60;
+            border: 2px solid #27ae60;
+        }
+ 
+        .btn-register:hover {
+            background: rgba(39, 174, 96, 0.1);
+            transform: translateY(-3px);
+        }
+ 
+        .mascot-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 0.8s ease-out;
+        }
+ 
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+ 
+        .mascot-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+ 
+        .mascot-bg {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+            border-radius: 50%;
+            border: 2px solid rgba(212, 175, 55, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+ 
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+ 
+        .mascot-img {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 20px 40px rgba(212, 175, 55, 0.2));
+            animation: bounce 3s ease-in-out infinite;
+        }
+ 
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+ 
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                gap: 40px;
+                height: auto;
+                padding: 60px 40px;
+            }
+            h1 { font-size: 36px; }
+            .subtitle { font-size: 16px; }
+            .mascot-container { width: 300px; height: 300px; }
+            .mascot-img { width: 250px; height: 250px; }
+            .mascot-bg { width: 280px; height: 280px; }
+        }
+ 
+        @media (max-width: 768px) {
+            .container { padding: 40px 20px; }
+            h1 { font-size: 28px; }
+            .subtitle { font-size: 14px; }
+            .cta-buttons { flex-direction: column; }
+            .btn { width: 100%; }
+            .mascot-container { width: 250px; height: 250px; }
+            .mascot-img { width: 200px; height: 200px; }
+        }
+ 
+        /* Modais */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+ 
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+ 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+ 
+        .modal-content {
+            background: #1a1f2e;
+            padding: 40px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            border: 1px solid #d4af37;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+ 
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+ 
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+ 
+        .modal-subheader {
+            font-size: 13px;
+            color: #bdc3c7;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+ 
+        .modal-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #bdc3c7;
+        }
+ 
+        .modal-switch a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+ 
+        .modal-switch a:hover {
+            text-decoration: underline;
+        }
+ 
+        .form-group {
+            margin-bottom: 18px;
+        }
+ 
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #bdc3c7;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+ 
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0f1419;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+ 
+        .form-group input:focus {
+            outline: none;
+            border-color: #f1c40f;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+ 
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+ 
+        .form-row .form-group {
+            flex: 1;
+        }
+ 
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+ 
+        .modal-footer .btn {
+            flex: 1;
+            padding: 12px;
+        }
+ 
+        .close-modal {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+ 
+        .close-modal:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+ 
+        /* Botão de cadastro no modal usa verde */
+        .btn-register-modal {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+        }
+ 
+        .btn-register-modal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.5);
+        }
+    </style>
+</head>
+<body>
+ 
+<div class="container">
+    <div class="content-section">
+        <div class="logo">
+            <span class="logo-text">Harvey</span>
+            <div class="logo-dot"></div>
+        </div>
+ 
+        <div>
+            <h1>Consultoria Jurídica <span class="highlight">Inteligente</span></h1>
+            <p class="subtitle">Seu assistente jurídico de elite, disponível 24/7 para orientar sua empresa em Compliance e Direito Empresarial com a precisão de um advogado sênior.</p>
+        </div>
+ 
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Análise jurídica em tempo real</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Especializado em Compliance e Direito Empresarial</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Respostas baseadas em legislação brasileira</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Suporte para empresários iniciantes e experientes</span>
+            </div>
+        </div>
+ 
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="goToChat()">
+                ⚖️ Iniciar Consulta
+            </button>
+            <button class="btn btn-secondary" onclick="openLoginModal()">
+                🔐 Fazer Login
+            </button>
+            <button class="btn btn-register" onclick="openRegisterModal()">
+                📝 Cadastrar
+            </button>
+        </div>
+    </div>
+ 
+    <div class="mascot-section">
+        <div class="mascot-container">
+            <div class="mascot-bg"></div>
+            <img src="/MascoteHarvey.jpeg" alt="Harvey - Assistente Jurídico" class="mascot-img">
+        </div>
+    </div>
+</div>
+ 
+<!-- Modal de Login -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <div class="modal-header">Bem-vindo ao Harvey</div>
+        <div class="modal-subheader">Entre com sua conta para continuar</div>
+        
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+ 
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+ 
+            <div class="modal-footer">
+                <button type="button" class="btn close-modal" onclick="closeLoginModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </div>
+        </form>
+ 
+        <div class="modal-switch">
+            Não tem uma conta? <a onclick="switchToRegister()">Cadastre-se</a>
+        </div>
+    </div>
+</div>
+ 
+<!-- Modal de Cadastro -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <div class="modal-header">Criar Conta</div>
+        <div class="modal-subheader">Preencha seus dados para começar</div>
+ 
+        <form onsubmit="handleRegister(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="reg-nome">Nome</label>
+                    <input type="text" id="reg-nome" placeholder="João" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-sobrenome">Sobrenome</label>
+                    <input type="text" id="reg-sobrenome" placeholder="Silva" required>
+                </div>
+            </div>
+ 
+            <div class="form-group">
+                <label for="reg-email">E-mail</label>
+                <input type="email" id="reg-email" placeholder="seu@email.com" required>
+            </div>
+ 
+            <div class="form-group">
+                <label for="reg-empresa">Empresa (opcional)</label>
+                <input type="text" id="reg-empresa" placeholder="Nome da sua empresa">
+            </div>
+ 
+            <div class="form-group">
+                <label for="reg-password">Senha</label>
+                <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" required minlength="8">
+            </div>
+ 
+            <div class="form-group">
+                <label for="reg-password2">Confirmar Senha</label>
+                <input type="password" id="reg-password2" placeholder="Repita a senha" required>
+            </div>
+ 
+            <div class="modal-footer">
+                <button type="button" class="btn close-modal" onclick="closeRegisterModal()">Cancelar</button>
+                <button type="submit" class="btn btn-register-modal">Cadastrar</button>
+            </div>
+        </form>
+ 
+        <div class="modal-switch">
+            Já tem uma conta? <a onclick="switchToLogin()">Fazer login</a>
+        </div>
+    </div>
+</div>
+ 
+<script>
+    function openLoginModal() {
+        document.getElementById('loginModal').classList.add('active');
+    }
+ 
+    function closeLoginModal() {
+        document.getElementById('loginModal').classList.remove('active');
+    }
+ 
+    function openRegisterModal() {
+        document.getElementById('registerModal').classList.add('active');
+    }
+ 
+    function closeRegisterModal() {
+        document.getElementById('registerModal').classList.remove('active');
+    }
+ 
+    function switchToRegister() {
+        closeLoginModal();
+        setTimeout(openRegisterModal, 150);
+    }
+ 
+    function switchToLogin() {
+        closeRegisterModal();
+        setTimeout(openLoginModal, 150);
+    }
+ 
+    function handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        // Adicionar lógica de autenticação real
+        console.log('Login:', email, password);
+        
+        alert('Login realizado com sucesso!');
+        closeLoginModal();
+        goToChat();
+    }
+ 
+    function handleRegister(event) {
+        event.preventDefault();
+        const nome = document.getElementById('reg-nome').value;
+        const sobrenome = document.getElementById('reg-sobrenome').value;
+        const email = document.getElementById('reg-email').value;
+        const empresa = document.getElementById('reg-empresa').value;
+        const password = document.getElementById('reg-password').value;
+        const password2 = document.getElementById('reg-password2').value;
+ 
+        if (password !== password2) {
+            alert('As senhas não coincidem. Verifique e tente novamente.');
+            return;
+        }
+ 
+        // Adicionar lógica de cadastro real
+        console.log('Cadastro:', { nome, sobrenome, email, empresa });
+ 
+        alert(`Cadastro realizado com sucesso! Bem-vindo(a), ${nome}!`);
+        closeRegisterModal();
+        goToChat();
+    }
+ 
+    function goToChat() {
+        window.location.href = 'CHATBOT_Harvey.html';
+    }
+ 
+    // Fechar modais ao clicar fora
+    document.getElementById('loginModal').addEventListener('click', function(e) {
+        if (e.target === this) closeLoginModal();
+    });
+ 
+    document.getElementById('registerModal').addEventListener('click', function(e) {
+        if (e.target === this) closeRegisterModal();
+    });
+</script>
+ 
+</body>
+</html>
